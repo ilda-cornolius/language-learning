@@ -25,52 +25,13 @@
     <section class="card">
       <h2>Send feedback</h2>
       <p class="lede">Bugs, ideas, and anything that would make Lumina better.</p>
-      <form id="feedback-form">
-        <label for="name">Name</label>
-        <input id="name" name="name" autocomplete="name" />
-
-        <label for="email">Email</label>
-        <input id="email" name="email" type="email" autocomplete="email" required />
-
-        <label for="kind">Type</label>
-        <select id="kind" name="kind">
-          <option value="Feedback">General feedback</option>
-          <option value="Bug">Bug</option>
-          <option value="Idea">Feature idea</option>
-        </select>
-
-        <label for="message">Message</label>
-        <textarea id="message" name="message" required placeholder="What happened, or what should we add?"></textarea>
-
-        <button type="submit">Open feedback draft</button>
-      </form>
-      <p class="note">
-        This opens a GitHub issue draft with your message filled in. Submit it there and we’ll see it.
-        You need a free GitHub account to send it.
-      </p>
+      <p>Describe your idea or what went wrong. Include your app version and device model for bug reports.</p>
+      <p><a href="mailto:ildacorn@gmail.com?subject=Lumina%20feedback">Lumina feedback</a></p>
+      <p class="note">Email ildacorn@gmail.com directly if the link does not open. Never include passwords or verification codes.</p>
     </section>
 
     <p class="meta">Lumina is listed on Google Play as package <code>com.lingualearn.pro</code>.</p>
   </main>
-  <script>
-    const repo = "https://github.com/ilda-cornolius/language-learning/issues/new";
-    document.getElementById("feedback-form").addEventListener("submit", (event) => {
-      event.preventDefault();
-      const name = document.getElementById("name").value.trim() || "Anonymous";
-      const email = document.getElementById("email").value.trim();
-      const kind = document.getElementById("kind").value;
-      const message = document.getElementById("message").value.trim();
-      const title = `${kind}: ${message.slice(0, 72) || "Lumina feedback"}`;
-      const body = [
-        `**From:** ${name}`,
-        `**Email:** ${email}`,
-        `**Type:** ${kind}`,
-        "",
-        message,
-      ].join("\n");
-      const url = `${repo}?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
-      window.location.href = url;
-    });
-  </script>
+
 </body>
 </html>
